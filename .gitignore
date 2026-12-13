@@ -1,0 +1,7 @@
+# Yerel çalışma günlükleri ve geçici dosyalar
+logs/*.log
+logs/*.txt
+*.tmp
+*.bak
+Thumbs.db
+desktop.ini

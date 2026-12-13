@@ -1,0 +1,7 @@
+{
+    "DnsProvider":  "Cloudflare",
+    "ActiveStrategy":  "Yöntem 1",
+    "Ipv6Filter":  false,
+    "QuicBypass":  true,
+    "MinimizeToTray":  true
+}
