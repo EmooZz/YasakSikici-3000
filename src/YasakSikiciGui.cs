@@ -79,11 +79,11 @@ namespace YasakSikiciGui
 
         public ModernButton()
         {
-            CornerRadius = 8;
-            NormalBg = Color.FromArgb(26, 35, 56);
-            HoverBg = Color.FromArgb(37, 49, 77);
-            DownBg = Color.FromArgb(20, 28, 45);
-            BorderCol = Color.FromArgb(46, 59, 86);
+            CornerRadius = 3;
+            NormalBg = Color.FromArgb(37, 40, 47);
+            HoverBg = Color.FromArgb(49, 53, 62);
+            DownBg = Color.FromArgb(27, 29, 34);
+            BorderCol = Color.FromArgb(52, 55, 64);
             AccentDot = Color.Transparent;
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             Cursor = Cursors.Hand;
@@ -102,13 +102,13 @@ namespace YasakSikiciGui
         {
             Graphics g = pevent.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.Clear(Parent != null ? Parent.BackColor : Color.FromArgb(11, 15, 25));
+            g.Clear(Parent != null ? Parent.BackColor : Color.FromArgb(18, 19, 22));
 
             Rectangle rect = new Rectangle(0, 0, Width - 1, Height - 1);
             Color bg = NormalBg;
             if (!Enabled)
             {
-                bg = Color.FromArgb(20, 25, 38);
+                bg = Color.FromArgb(24, 26, 30);
             }
             else if (_pressed)
             {
@@ -119,8 +119,8 @@ namespace YasakSikiciGui
                 bg = HoverBg;
             }
 
-            Color border = Focused && ShowFocusCues ? Color.FromArgb(147, 197, 253) : BorderCol;
-            if (!Enabled) border = Color.FromArgb(34, 42, 60);
+            Color border = Focused && ShowFocusCues ? Color.FromArgb(184, 147, 90) : BorderCol;
+            if (!Enabled) border = Color.FromArgb(41, 44, 51);
 
             using (GraphicsPath path = MainForm.RoundedRect(rect, Math.Min(CornerRadius, Math.Max(2, Height / 2 - 1))))
             using (SolidBrush br = new SolidBrush(bg))
@@ -177,8 +177,8 @@ namespace YasakSikiciGui
 
         public ToggleSwitchControl()
         {
-            OnColor = Color.FromArgb(16, 185, 129);
-            OffColor = Color.FromArgb(51, 65, 85);
+            OnColor = Color.FromArgb(90, 143, 107);
+            OffColor = Color.FromArgb(56, 59, 68);
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
             Cursor = Cursors.Hand;
             TabStop = true;
@@ -212,14 +212,14 @@ namespace YasakSikiciGui
         {
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.Clear(Parent != null ? Parent.BackColor : Color.FromArgb(19, 26, 42));
+            g.Clear(Parent != null ? Parent.BackColor : Color.FromArgb(25, 27, 31));
 
             int h = Height - 2;
             int w = Width - 2;
             Rectangle track = new Rectangle(1, 1, w, h);
             Color trackColor = !Enabled
-                ? Color.FromArgb(35, 43, 60)
-                : (_checked ? OnColor : (_hovered ? Color.FromArgb(71, 85, 105) : OffColor));
+                ? Color.FromArgb(36, 38, 44)
+                : (_checked ? OnColor : (_hovered ? Color.FromArgb(74, 78, 88) : OffColor));
 
             using (GraphicsPath path = MainForm.RoundedRect(track, Math.Max(4, h / 2)))
             using (SolidBrush br = new SolidBrush(trackColor))
@@ -227,7 +227,7 @@ namespace YasakSikiciGui
                 g.FillPath(br, path);
                 if (Focused && ShowFocusCues)
                 {
-                    using (Pen pen = new Pen(Color.FromArgb(147, 197, 253), 1.5f))
+                    using (Pen pen = new Pen(Color.FromArgb(184, 147, 90), 1.5f))
                         g.DrawPath(pen, path);
                 }
             }
@@ -295,10 +295,10 @@ namespace YasakSikiciGui
         {
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.Clear(Parent != null ? Parent.BackColor : Color.FromArgb(11, 15, 25));
+            g.Clear(Parent != null ? Parent.BackColor : Color.FromArgb(18, 19, 22));
 
             Rectangle track = new Rectangle(0, 0, Width - 1, Height - 1);
-            using (SolidBrush bg = new SolidBrush(Color.FromArgb(26, 35, 56)))
+            using (SolidBrush bg = new SolidBrush(Color.FromArgb(30, 32, 37)))
             {
                 g.FillRectangle(bg, track);
             }
@@ -308,13 +308,9 @@ namespace YasakSikiciGui
             int barW = Math.Max(40, (int)(Width * 0.32f));
             int x = (int)(_pos * Width) - (barW / 2);
             Rectangle bar = new Rectangle(x, 0, barW, Height);
-            using (LinearGradientBrush lgb = new LinearGradientBrush(
-                new Rectangle(x - 1, 0, barW + 2, Math.Max(2, Height)),
-                Color.FromArgb(59, 130, 246),
-                Color.FromArgb(16, 185, 129),
-                LinearGradientMode.Horizontal))
+            using (SolidBrush br = new SolidBrush(Color.FromArgb(184, 147, 90)))
             {
-                g.FillRectangle(lgb, bar);
+                g.FillRectangle(br, bar);
             }
         }
     }
@@ -328,30 +324,30 @@ namespace YasakSikiciGui
         private const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
         private const int WM_DPICHANGED = 0x02E0;
 
-        // OLED Dark Palette (ui-ux-pro-max)
-        private static readonly Color BgDark = Color.FromArgb(11, 15, 25);
-        private static readonly Color SurfaceBg = Color.FromArgb(19, 26, 42);
-        private static readonly Color CardBg = Color.FromArgb(24, 33, 54);
-        private static readonly Color CardBorder = Color.FromArgb(44, 57, 84);
-        private static readonly Color DividerColor = Color.FromArgb(34, 44, 66);
-        private static readonly Color BtnBg = Color.FromArgb(28, 38, 60);
-        private static readonly Color BtnHover = Color.FromArgb(41, 55, 86);
-        private static readonly Color BtnDown = Color.FromArgb(21, 29, 46);
-        private static readonly Color InputBg = Color.FromArgb(14, 20, 33);
-        private static readonly Color TextPrimary = Color.FromArgb(248, 250, 252);
-        private static readonly Color TextSecondary = Color.FromArgb(203, 213, 225);
-        private static readonly Color TextMuted = Color.FromArgb(148, 163, 184);
-        private static readonly Color AccentGreen = Color.FromArgb(16, 185, 129);
-        private static readonly Color AccentGreenHover = Color.FromArgb(5, 150, 105);
-        private static readonly Color AccentGreenDark = Color.FromArgb(4, 120, 87);
-        private static readonly Color AccentAmber = Color.FromArgb(245, 158, 11);
-        private static readonly Color AccentAmberHover = Color.FromArgb(217, 119, 6);
-        private static readonly Color AccentBlue = Color.FromArgb(59, 130, 246);
-        private static readonly Color AccentBlueHover = Color.FromArgb(37, 99, 235);
-        private static readonly Color AccentRed = Color.FromArgb(239, 68, 68);
-        private static readonly Color AccentRedBg = Color.FromArgb(69, 26, 33);
-        private static readonly Color AccentRedHover = Color.FromArgb(105, 32, 42);
-        private static readonly Color LogBg = Color.FromArgb(9, 13, 22);
+        // Mat Bazalt Taş & Pirinç Arşiv Paleti
+        private static readonly Color BgDark = Color.FromArgb(18, 19, 22);
+        private static readonly Color SurfaceBg = Color.FromArgb(25, 27, 31);
+        private static readonly Color CardBg = Color.FromArgb(30, 32, 37);
+        private static readonly Color CardBorder = Color.FromArgb(52, 55, 64);
+        private static readonly Color DividerColor = Color.FromArgb(41, 44, 51);
+        private static readonly Color BtnBg = Color.FromArgb(37, 40, 47);
+        private static readonly Color BtnHover = Color.FromArgb(49, 53, 62);
+        private static readonly Color BtnDown = Color.FromArgb(27, 29, 34);
+        private static readonly Color InputBg = Color.FromArgb(21, 23, 27);
+        private static readonly Color TextPrimary = Color.FromArgb(234, 230, 223);
+        private static readonly Color TextSecondary = Color.FromArgb(190, 184, 174);
+        private static readonly Color TextMuted = Color.FromArgb(136, 131, 122);
+        private static readonly Color AccentGreen = Color.FromArgb(90, 143, 107);
+        private static readonly Color AccentGreenHover = Color.FromArgb(75, 122, 90);
+        private static readonly Color AccentGreenDark = Color.FromArgb(58, 97, 70);
+        private static readonly Color AccentAmber = Color.FromArgb(194, 150, 75);
+        private static readonly Color AccentAmberHover = Color.FromArgb(166, 126, 59);
+        private static readonly Color AccentBlue = Color.FromArgb(184, 147, 90);
+        private static readonly Color AccentBlueHover = Color.FromArgb(156, 122, 71);
+        private static readonly Color AccentRed = Color.FromArgb(184, 84, 80);
+        private static readonly Color AccentRedBg = Color.FromArgb(56, 32, 34);
+        private static readonly Color AccentRedHover = Color.FromArgb(77, 41, 44);
+        private static readonly Color LogBg = Color.FromArgb(16, 17, 20);
 
         private readonly string _appDir;
         private readonly string _binDir;
@@ -521,9 +517,9 @@ namespace YasakSikiciGui
 
         private void InitFonts()
         {
-            _fontTitle = new Font("Segoe UI", 14.5f, FontStyle.Bold);
+            _fontTitle = new Font("Georgia", 14.5f, FontStyle.Bold);
             _fontSubtitle = new Font("Segoe UI", 8.5f, FontStyle.Regular);
-            _fontSection = new Font("Segoe UI", 7.8f, FontStyle.Bold);
+            _fontSection = new Font("Segoe UI", 8.2f, FontStyle.Bold);
             _fontRegular = new Font("Segoe UI", 9f, FontStyle.Regular);
             _fontBold = new Font("Segoe UI", 9f, FontStyle.Bold);
             _fontButtonBold = new Font("Segoe UI", 9.5f, FontStyle.Bold);
@@ -798,7 +794,7 @@ namespace YasakSikiciGui
                 int bx = navPad + i * (navBtnW + S(4));
                 int bw = (i == tabTitles.Length - 1) ? (contentW - navPad - bx) : navBtnW;
                 ModernButton nb = CreateButton(tabTitles[i], bx, navPad, bw, _navBar.Height - (navPad * 2), SurfaceBg, BtnBg, TextMuted);
-                nb.CornerRadius = S(6);
+                nb.CornerRadius = S(2);
                 nb.BorderCol = SurfaceBg;
                 nb.Font = _fontSmallBold;
                 nb.Click += delegate { SwitchTab(idx); };
@@ -869,11 +865,11 @@ namespace YasakSikiciGui
             int halfW = (w - gap) / 2;
             int cardH = S(64);
 
-            // 2x2 KPI Telemetry Cards
-            _cardProtection = CreateKpiCard("KORUMA & STRATEJİ", 0, 0, halfW, cardH, out _valProtection, out _subProtection);
-            _cardDns = CreateKpiCard("ŞİFRELİ DNS (DoH)", halfW + gap, 0, w - halfW - gap, cardH, out _valDns, out _subDns);
-            _cardDriver = CreateKpiCard("SÜRÜCÜ & SÜREÇ", 0, cardH + S(8), halfW, cardH, out _valDriver, out _subDriver);
-            _cardNetSync = CreateKpiCard("AĞ TAKİBİ & ÇAKIŞMA", halfW + gap, cardH + S(8), w - halfW - gap, cardH, out _valNetSync, out _subNetSync);
+            // 2x2 Durum Panelleri (Başlık Düzeni)
+            _cardProtection = CreateKpiCard("Koruma ve Strateji", 0, 0, halfW, cardH, out _valProtection, out _subProtection);
+            _cardDns = CreateKpiCard("Şifreli DNS (DoH)", halfW + gap, 0, w - halfW - gap, cardH, out _valDns, out _subDns);
+            _cardDriver = CreateKpiCard("Sürücü ve Süreç", 0, cardH + S(8), halfW, cardH, out _valDriver, out _subDriver);
+            _cardNetSync = CreateKpiCard("Ağ Takibi ve Çakışma", halfW + gap, cardH + S(8), w - halfW - gap, cardH, out _valNetSync, out _subNetSync);
 
             page.Controls.Add(_cardProtection);
             page.Controls.Add(_cardDns);
@@ -904,7 +900,7 @@ namespace YasakSikiciGui
 
             // Strategy Selector Section
             y += primaryH + S(16);
-            page.Controls.Add(CreateSectionLabel("DPI BYPASS STRATEJİSİ", 0, y));
+            page.Controls.Add(CreateSectionLabel("DPI Bypass Stratejisi", 0, y));
 
             y += S(18);
             int applyW = S(100);
@@ -928,7 +924,7 @@ namespace YasakSikiciGui
             _cmbStrategy.DrawItem += CmbStrategy_DrawItem;
             page.Controls.Add(_cmbStrategy);
 
-            _btnApplyStrategy = CreateButton("Uygula", cmbW + gap, y, applyW, S(34), Color.FromArgb(30, 58, 138), AccentBlueHover, TextPrimary);
+            _btnApplyStrategy = CreateButton("Uygula", cmbW + gap, y, applyW, S(34), Color.FromArgb(62, 54, 42), AccentBlueHover, TextPrimary);
             _btnApplyStrategy.BorderCol = AccentBlue;
             _btnApplyStrategy.Font = _fontSmallBold;
             _btnApplyStrategy.Click += BtnApplyStrategy_Click;
@@ -947,7 +943,7 @@ namespace YasakSikiciGui
 
             // DNS Selector Section (4 providers)
             y += S(48);
-            page.Controls.Add(CreateSectionLabel("ŞİFRELİ DNS SAĞLAYICI (DoH)", 0, y));
+            page.Controls.Add(CreateSectionLabel("Şifreli DNS Sağlayıcısı (DoH)", 0, y));
 
             y += S(18);
             int dnsGap = S(8);
@@ -976,7 +972,7 @@ namespace YasakSikiciGui
 
             // Toggles Card (2x2)
             y += dnsH + S(16);
-            page.Controls.Add(CreateSectionLabel("OTOMASYON VE GELİŞMİŞ SEÇENEKLER", 0, y));
+            page.Controls.Add(CreateSectionLabel("Otomasyon ve Gelişmiş Seçenekler", 0, y));
 
             y += S(18);
             int togCardH = S(84);
@@ -1120,7 +1116,7 @@ namespace YasakSikiciGui
 
             // System Snapshot Box
             int sysLblTop = lvTop + lvH + S(10);
-            page.Controls.Add(CreateSectionLabel("SİSTEM, SERVİS VE ÇAKIŞMA TELEMETRİSİ", 0, sysLblTop));
+            page.Controls.Add(CreateSectionLabel("Sistem, Servis ve Çakışma Özeti", 0, sysLblTop));
 
             int sysTop = sysLblTop + S(18);
             int btnRowH = S(34);
@@ -1231,7 +1227,7 @@ namespace YasakSikiciGui
             _toolTip.SetToolTip(_txtExcludeAdd, "DPI bypass dışında bırakılacak domain yazın (örn: bankam.com.tr) ve Enter'a basın");
             page.Controls.Add(_txtExcludeAdd);
 
-            _btnExcludeAdd = CreateButton("+ Domain Ekle", w - addBtnW, addY, addBtnW, S(30), Color.FromArgb(30, 58, 138), AccentBlueHover, TextPrimary);
+            _btnExcludeAdd = CreateButton("+ Domain Ekle", w - addBtnW, addY, addBtnW, S(30), Color.FromArgb(62, 54, 42), AccentBlueHover, TextPrimary);
             _btnExcludeAdd.BorderCol = AccentBlue;
             _btnExcludeAdd.Font = _fontSmallBold;
             _btnExcludeAdd.Click += delegate { AddExcludeDomain(); };
@@ -1282,7 +1278,7 @@ namespace YasakSikiciGui
             _btnExcludeSave.Click += delegate { SaveExcludeList(false); };
             page.Controls.Add(_btnExcludeSave);
 
-            _btnExcludeSaveRestart = CreateButton("Kaydet ve Servisi Yeniden Başlat", rmW + gap + rlW + gap + svW + gap, by, srW, botH, AccentGreen, AccentGreenHover, Color.FromArgb(11, 15, 25));
+            _btnExcludeSaveRestart = CreateButton("Kaydet ve Servisi Yeniden Başlat", rmW + gap + rlW + gap + svW + gap, by, srW, botH, AccentGreen, AccentGreenHover, Color.FromArgb(18, 19, 22));
             _btnExcludeSaveRestart.BorderCol = AccentGreen;
             _btnExcludeSaveRestart.Font = _fontSmallBold;
             _btnExcludeSaveRestart.Click += delegate { SaveExcludeList(true); };
@@ -1475,7 +1471,7 @@ namespace YasakSikiciGui
                 BorderCol = CardBorder,
                 ForeColor = fg,
                 Font = _fontRegular,
-                CornerRadius = S(8)
+                CornerRadius = S(3)
             };
         }
 
@@ -1520,13 +1516,19 @@ namespace YasakSikiciGui
         {
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             Panel p = (Panel)sender;
-            Rectangle rect = new Rectangle(0, 0, p.Width - 1, p.Height - 1);
-            using (GraphicsPath path = RoundedRect(rect, S(10)))
+            Rectangle outer = new Rectangle(0, 0, p.Width - 1, p.Height - 1);
+            Rectangle inner = new Rectangle(S(3), S(3), p.Width - 1 - S(6), p.Height - 1 - S(6));
+            using (GraphicsPath path = RoundedRect(outer, S(3)))
             using (SolidBrush bg = new SolidBrush(CardBg))
             using (Pen border = new Pen(CardBorder, 1))
+            using (Pen innerBorder = new Pen(DividerColor, 1))
             {
                 e.Graphics.FillPath(bg, path);
                 e.Graphics.DrawPath(border, path);
+                if (inner.Width > 8 && inner.Height > 8)
+                {
+                    e.Graphics.DrawRectangle(innerBorder, inner);
+                }
             }
         }
 
@@ -1535,7 +1537,7 @@ namespace YasakSikiciGui
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             Panel p = (Panel)sender;
             Rectangle rect = new Rectangle(0, 0, p.Width - 1, p.Height - 1);
-            using (GraphicsPath path = RoundedRect(rect, S(9)))
+            using (GraphicsPath path = RoundedRect(rect, S(3)))
             using (SolidBrush bg = new SolidBrush(SurfaceBg))
             using (Pen border = new Pen(CardBorder, 1))
             {
@@ -1548,7 +1550,7 @@ namespace YasakSikiciGui
         {
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             Rectangle rect = new Rectangle(0, 0, _statusPill.Width - 1, _statusPill.Height - 1);
-            int radius = Math.Max(4, (_statusPill.Height - 2) / 2);
+            int radius = S(3);
 
             using (GraphicsPath path = RoundedRect(rect, radius))
             using (SolidBrush bg = new SolidBrush(Color.FromArgb(30, _pillColor)))
@@ -1575,7 +1577,7 @@ namespace YasakSikiciGui
         {
             if (e.Index < 0) return;
             bool selected = (e.State & DrawItemState.Selected) == DrawItemState.Selected;
-            Color bg = selected ? Color.FromArgb(30, 58, 138) : InputBg;
+            Color bg = selected ? Color.FromArgb(62, 54, 42) : InputBg;
             Color fg = selected ? TextPrimary : TextSecondary;
 
             using (SolidBrush br = new SolidBrush(bg))
@@ -1796,7 +1798,7 @@ namespace YasakSikiciGui
                 _btnPrimary.NormalBg = AccentGreen;
                 _btnPrimary.HoverBg = AccentGreenHover;
                 _btnPrimary.BorderCol = AccentGreen;
-                _btnPrimary.ForeColor = Color.FromArgb(11, 15, 25);
+                _btnPrimary.ForeColor = Color.FromArgb(18, 19, 22);
                 _btnPrimary.Width = w - (sideBtnW * 2) - (splitGap * 2);
 
                 _btnRestart.Left = _btnPrimary.Right + splitGap;
@@ -1818,7 +1820,7 @@ namespace YasakSikiciGui
                 _btnPrimary.NormalBg = AccentGreen;
                 _btnPrimary.HoverBg = AccentGreenHover;
                 _btnPrimary.BorderCol = AccentGreen;
-                _btnPrimary.ForeColor = Color.FromArgb(11, 15, 25);
+                _btnPrimary.ForeColor = Color.FromArgb(18, 19, 22);
                 _btnPrimary.Width = w;
 
                 _btnRestart.Visible = false;
